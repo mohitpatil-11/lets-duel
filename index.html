@@ -402,11 +402,13 @@
         poly([[-6, -4], [-3, -11], [1, -4]], '#374151');                   // flint hammer
         box(-4, -3, 6, 2, c);
       },
-      blowgun(c) {
+      blowgun(c) {   // half-length blowgun: short tube, mouthpiece, dart
+        ctx.save(); ctx.scale(0.5, 1);
         box(-14, -2, 50, 4, '#065f46'); box(-18, -3.5, 4, 7, '#fcd34d');   // tube and mouthpiece
         box(8, -3, 3, 6, '#a7f3d0'); box(22, -3, 3, 6, '#a7f3d0');         // bands
         poly([[36, -3], [45, 0], [36, 3]], '#86efac');                     // dart
-        box(-8, -1, 6, 2, c);
+        ctx.restore();
+        box(-8, -1, 3, 2, c);
       },
       akimbo(c) {
         [-8, 8].forEach(y => {                                             // two pistols side by side
@@ -497,7 +499,7 @@
     const WEAPONS = {
       revolver: { name:'REVOLVER', grade:3, muzzle:26, hp:310, damage:30, recoilForce:520, torqueKick:5.29, spinBase:0.75, mass:1.0, cooldown:0.35, maxAmmo:6, reloadTime:1.4, bulletSpeed:850, spread:0, pellets:1, color:'#f59e0b', spec:'REVOLVER (RELIABLE SIX-SHOOTER)' },
       shotgun: { name:'SHOTGUN', grade:3, falloff:true, muzzle:36, hp:310, damage:16, recoilForce:820, torqueKick:7.935, spinBase:0.85, mass:1.4, cooldown:0.65, maxAmmo:4, reloadTime:1.8, bulletSpeed:750, spread:0.22, pellets:4, color:'#ef4444', spec:'SHOTGUN (CLOSE RANGE: PELLETS WEAKEN FAR AWAY)' },
-      smg: { name:'SMG', grade:3, muzzle:28, hp:310, damage:25, recoilForce:300, torqueKick:3.306, spinBase:1, mass:0.8, cooldown:0.15, maxAmmo:12, reloadTime:1.2, bulletSpeed:820, spread:0.08, pellets:1, color:'#10b981', spec:'SMG (RAPID FIRE)' },
+      smg: { name:'SMG', grade:3, muzzle:28, hp:310, damage:25, recoilForce:300, torqueKick:1.653, spinBase:1, mass:0.8, cooldown:0.15, maxAmmo:12, reloadTime:1.2, bulletSpeed:820, spread:0.08, pellets:1, color:'#10b981', spec:'SMG (RAPID FIRE)' },
       sniper: { name:'SNIPER', steady:true, minSpin:0.6, grade:1, longshot:true, muzzle:48, hp:370, damage:109, recoilForce:500, torqueKick:3.306, spinBase:0.6, mass:1.7, cooldown:0.85, maxAmmo:3, reloadTime:2.0, bulletSpeed:1300, spread:0, pellets:1, color:'#3b82f6', spec:'SNIPER (LONG RANGE: DAMAGE GROWS WITH DISTANCE)' },
       plasma: { name:'PLASMA', grade:1, burn:1.5, muzzle:30, hp:370, damage:28, recoilForce:650, torqueKick:5.951, spinBase:0.8, mass:1.1, cooldown:0.45, maxAmmo:5, reloadTime:1.5, bulletSpeed:650, spread:0, pellets:1, color:'#a855f7', spec:'PLASMA (ENERGY: BURNS EVEN THROUGH A SHIELD)' },
       sword: { name:'SWORD', grade:2, damage:19, recoilForce:0, torqueKick:3.967, spinBase:1.2, mass:1.0, cooldown:0.6, maxAmmo:1, reloadTime:1, bulletSpeed:0, spread:0, pellets:0, melee:true, hitFrom:13, hitTo:68, hitW:5, bladeLen:58, hp:300, lungeForce:650, color:'#e2e8f0', spec:'SWORD (BLADE HITS, NO SHOTS)' },
@@ -520,7 +522,7 @@
       taser: { name:'TASER', grade:1, muzzle:30, hp:370, stun:2, range:300, damage:29, recoilForce:420, torqueKick:2.3, spinBase:0.9, mass:0.8, cooldown:0.5, maxAmmo:6, reloadTime:1.4, bulletSpeed:900, spread:0.02, pellets:1, bulletRadius:5, color:'#facc15', spec:'TASER (POLICE STUN GUN: WIRES STUN THE ENEMY, NO SHOOTING FOR A MOMENT)' },
       blackhole: { name:'BLACKHOLE', grade:0, muzzle:36, hp:400, well:true, damage:52, recoilForce:300, torqueKick:3.45, spinBase:0.9, mass:1.0, cooldown:0.9, maxAmmo:4, reloadTime:1.8, bulletSpeed:800, spread:0, pellets:1, bulletRadius:7, color:'#a78bfa', spec:'BLACKHOLE (A HIT OPENS A GRAVITY WELL THAT PULLS ENEMIES IN)' },
       musket: { name:'MUSKET', grade:3, muzzle:50, hp:310, damage:100, recoilForce:700, torqueKick:3.45, spinBase:0.8, mass:1.4, cooldown:0.7, maxAmmo:2, reloadTime:1.4, bulletSpeed:900, spread:0.02, pellets:1, bulletRadius:5, color:'#d6d3d1', spec:'MUSKET (HEAVY SHOTS, SLOW TO RELOAD)' },
-      blowgun: { name:'BLOWGUN', grade:3, muzzle:44, hp:310, damage:15, recoilForce:80, torqueKick:1.7, spinBase:0.9, mass:0.8, cooldown:0.18, maxAmmo:16, reloadTime:1.3, bulletSpeed:1100, spread:0.04, pellets:1, bulletRadius:3, color:'#86efac', spec:'BLOWGUN (QUICK, LIGHT DARTS)' },
+      blowgun: { name:'BLOWGUN', grade:3, muzzle:22, hp:310, damage:15, recoilForce:80, torqueKick:1.7, spinBase:0.9, mass:0.8, cooldown:0.18, maxAmmo:16, reloadTime:1.3, bulletSpeed:1100, spread:0.04, pellets:1, bulletRadius:3, color:'#86efac', spec:'BLOWGUN (QUICK, LIGHT DARTS)' },
       dagger: { name:'DAGGER', grade:3, hp:270, damage:18, recoilForce:0, torqueKick:2.3, spinBase:1.2, mass:0.9, cooldown:0.3, maxAmmo:1, reloadTime:1, bulletSpeed:0, spread:0, pellets:0, melee:true, style:'dagger', bladeLen:36, hitFrom:13, hitTo:46, hitW:5, bladeWidth:5, lungeForce:520, color:'#e2e8f0', spec:'DAGGER (SHORT BLADE, VERY FAST STABS)' },
       katana: { name:'KATANA', grade:2, hp:300, damage:18, recoilForce:0, torqueKick:3.45, spinBase:1.3, mass:1.0, cooldown:0.4, maxAmmo:1, reloadTime:1, bulletSpeed:0, spread:0, pellets:0, melee:true, style:'katana', bladeLen:70, hitFrom:14, hitTo:80, hitW:5, bladeWidth:5, lungeForce:700, color:'#e2e8f0', spec:'KATANA (LONG, FAST CURVED BLADE)' },
       akimbo: { name:'AKIMBO', grade:2, muzzle:34, hp:340, damage:17, recoilForce:420, torqueKick:3.45, spinBase:0.9, mass:1.0, cooldown:0.38, maxAmmo:8, reloadTime:1.5, bulletSpeed:900, spread:0.14, pellets:2, color:'#fcd34d', spec:'AKIMBO (TWO PISTOLS: TWO SHOTS AT ONCE)' },
@@ -1099,7 +1101,7 @@
     function accOf(i) { const g = gunByIndex(i); return g ? g.acc() : (GUN_COLORS[i] || '#f59e0b'); }
     function updateCoinUI() { const b = document.getElementById('shop-btn'); if (b) b.innerText = '🛒 SHOP  ·  🪙 ' + coins; }
     let shopTab = 'weapons';
-    const WEAPON_PRICES = { 3: 500, 2: 1000, 1: 5000, 0: 25000 };   // Grade 3 = 500, Grade 2 = 1,000, Grade 1 = 5,000, Special = 25,000
+    const WEAPON_PRICES = { 3: 500, 2: 1000, 1: 5000, 0: 15000 };   // Grade 3 = 500, Grade 2 = 1,000, Grade 1 = 5,000, Special = 15,000
     const weaponPrice = (k) => WEAPON_PRICES[WEAPONS[k].grade] || 500;
     function openShop(tab) {
       if (tab) shopTab = tab;
@@ -1107,7 +1109,7 @@
       const tabs = `<div style="display:flex;gap:8px;margin-bottom:6px"><button class="shopb${shopTab === 'weapons' ? ' eq' : ''}" style="flex:1" onclick="openShop('weapons')">WEAPONS</button><button class="shopb${shopTab === 'skins' ? ' eq' : ''}" style="flex:1" onclick="openShop('skins')">SKINS</button></div>`;
       let body;
       if (shopTab === 'weapons') {
-        body = `<p>Unlock weapons with coins. Prices: Grade 3 costs 500, Grade 2 costs 1,000, Grade 1 costs 5,000 and Special grade costs 25,000. You start with the Revolver.</p>` + [3, 2, 1, 0].map(g => {
+        body = `<p>Unlock weapons with coins. Prices: Grade 3 costs 500, Grade 2 costs 1,000, Grade 1 costs 5,000 and Special grade costs 15,000. You start with the Revolver.</p>` + [3, 2, 1, 0].map(g => {
           const G = GRADES.find(x => x.g === g), keys = Object.keys(WEAPONS).filter(k => WEAPONS[k].grade === g);
           const rows = keys.map(k => {
             const owned = ownedWeapons.includes(k), eq = selectedWeaponType === k, price = weaponPrice(k), can = owned || coins >= price;
