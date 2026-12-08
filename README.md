@@ -1,12 +1,14 @@
 # Whirlshot
 
+![Whirlshot](og-image.png)
+
 A fast physics duel game for the browser and phone (PWA). Your weapon spins on its own; tap **FIRE** when the aim line points at an enemy. Every shot pushes you back and changes your spin. Last one standing wins.
 
 **Play:** https://mohitpatil-11.github.io/lets-duel/
 
 ## Features
 - 1 player vs bots, 2 players on one device, free-for-all with 3 or 4 weapons, and online play (4-letter room code or invite link)
-- 30 weapons in four grades (**Special > Grade 1 > Grade 2 > Grade 3**) with their own abilities
+- 36 weapons in four grades (**Special > Grade 1 > Grade 2 > Grade 3**) with their own abilities
 - 3 maps with different gravity: Arena, Moon, Jupiter
 - Profile name, match results with kills, and all weapons free to use
 - Works offline after the first load (except online play), installable on Android and iPhone
